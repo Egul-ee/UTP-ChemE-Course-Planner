@@ -131,4 +131,682 @@
     }
 
     .stats {
-      display:
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-pill.warn {
+      background: var(--warning-bg);
+      border-color: #fcd34d;
+      color: var(--warning);
+    }
+
+    .stat-pill.ok {
+      background: var(--success-bg);
+      border-color: #6ee7b7;
+      color: var(--success);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .filter-chip .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .filter-chip.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    /* Banner for click-to-move */
+    .move-banner {
+      max-width: 1440px;
+      margin: 12px auto 0;
+      padding: 0 20px;
+      display: none;
+    }
+
+    .move-banner.show {
+      display: block;
+    }
+
+    .move-banner-inner {
+      background: var(--primary-light);
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Grid */
+    .grid {
+      max-width: 1440px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 1024px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .semester-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .semester-card.drag-over {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+
+    .semester-header {
+      background: #1e3a5f;
+      color: #ffffff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .semester-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .credit-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .credit-badge.heavy {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .credit-badge.light {
+      background: #059669;
+      color: #fff;
+    }
+
+    .course-list {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 110px;
+      flex: 1;
+      background: var(--surface-alt);
+    }
+
+    .empty-hint {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 20px 8px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid #64748b;
+      border-radius: 8px;
+      padding: 9px 10px;
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.12s, box-shadow 0.12s, opacity 0.12s;
+      position: relative;
+    }
+
+    .course-card:active {
+      cursor: grabbing;
+    }
+
+    .course-card.dragging {
+      opacity: 0.4;
+      transform: scale(0.98);
+    }
+
+    .course-card.selected {
+      outline: 2px solid var(--primary);
+      background: var(--primary-light);
+    }
+
+    .course-card.has-warning {
+      border-color: #fca5a5;
+      background: var(--danger-bg);
+    }
+
+    .course-card.dimmed {
+      opacity: 0.25;
+    }
+
+    .course-card[data-cat="CD"]  { border-left-color: var(--cat-CD); }
+    .course-card[data-cat="CSp"] { border-left-color: var(--cat-CSp); }
+    .course-card[data-cat="CC"]  { border-left-color: var(--cat-CC); }
+    .course-card[data-cat="CI"]  { border-left-color: var(--cat-CI); }
+    .course-card[data-cat="UR"]  { border-left-color: var(--cat-UR); }
+    .course-card[data-cat="NR"]  { border-left-color: var(--cat-NR); }
+
+    .course-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .course-code {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .course-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: #fff;
+    }
+
+    .tag-CD  { background: var(--cat-CD); }
+    .tag-CSp { background: var(--cat-CSp); }
+    .tag-CC  { background: var(--cat-CC); }
+    .tag-CI  { background: var(--cat-CI); }
+    .tag-UR  { background: var(--cat-UR); }
+    .tag-NR  { background: var(--cat-NR); }
+
+    .cr-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
+      background: #e2e8f0;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .course-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .warning-text {
+      margin-top: 5px;
+      font-size: 0.72rem;
+      color: var(--danger);
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .semester-footer {
+      padding: 6px 12px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>UTP ChemE Course Planner</h1>
+        <p>Drag & drop courses on desktop, or tap a course then tap a semester header on mobile. Auto-saves in your browser.</p>
+      </div>
+      <div class="toolbar">
+        <button class="btn" id="undoBtn" disabled>Undo</button>
+        <button class="btn btn-primary" id="exportCsvBtn">Export CSV</button>
+        <button class="btn" id="copyTextBtn">Copy Summary</button>
+        <button class="btn btn-danger" id="resetBtn">Reset Default</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="subbar">
+    <div class="stats">
+      <span class="stat-pill" id="totalCreditsPill">Total: 144 Cr</span>
+      <span class="stat-pill ok" id="prereqPill">✓ All prerequisites OK</span>
+    </div>
+    <div class="filters" id="filterBar">
+      <button class="filter-chip active" data-filter="ALL">All</button>
+      <button class="filter-chip" data-filter="CD"><span class="dot" style="background:var(--cat-CD)"></span>CD</button>
+      <button class="filter-chip" data-filter="CSp"><span class="dot" style="background:var(--cat-CSp)"></span>CSp</button>
+      <button class="filter-chip" data-filter="CC"><span class="dot" style="background:var(--cat-CC)"></span>CC</button>
+      <button class="filter-chip" data-filter="CI"><span class="dot" style="background:var(--cat-CI)"></span>CI</button>
+      <button class="filter-chip" data-filter="UR"><span class="dot" style="background:var(--cat-UR)"></span>UR</button>
+      <button class="filter-chip" data-filter="NR"><span class="dot" style="background:var(--cat-NR)"></span>NR</button>
+    </div>
+  </div>
+
+  <div class="move-banner" id="moveBanner">
+    <div class="move-banner-inner">
+      <span id="moveBannerText">Selected course</span>
+      <button class="btn" id="cancelMoveBtn" style="background:#fff;color:#1e3a8a;border-color:#93c5fd;">Cancel</button>
+    </div>
+  </div>
+
+  <main class="grid" id="board"></main>
+
+  <script>
+    const STORAGE_KEY = "utp_cheme_planner_v1";
+
+    const DEFAULT_COURSES = [
+      // Semester 1 (12 Cr)
+      { id: "c1",  sem: 1,  code: "MPU3152/3142", name: "Penghayatan Etika & Peradaban / BM Komunikasi 2", cr: 2, g: "NR", prereqs: [] },
+      { id: "c2",  sem: 1,  code: "PFB1012",      name: "Introduction to Oil & Gas Industry and Sustainable Development", cr: 2, g: "UR", prereqs: [] },
+      { id: "c3",  sem: 1,  code: "HFB2152",      name: "Ethics and Integrity", cr: 2, g: "UR", prereqs: [] },
+      { id: "c4",  sem: 1,  code: "FFM1013",      name: "Engineering Mathematics I", cr: 3, g: "CC", prereqs: [] },
+      { id: "c5",  sem: 1,  code: "CFB1023",      name: "Physical Chemistry", cr: 3, g: "CD", prereqs: [] },
+
+      // Semester 2 (13 Cr)
+      { id: "c6",  sem: 2,  code: "MPU3192",      name: "Falsafah dan Isu Semasa", cr: 2, g: "NR", prereqs: [] },
+      { id: "c7",  sem: 2,  code: "CFB1032",      name: "Health, Safety & Environment", cr: 2, g: "CC", prereqs: [] },
+      { id: "c8",  sem: 2,  code: "FFM1023",      name: "Engineering Mathematics II", cr: 3, g: "CC", prereqs: ["c4"] },
+      { id: "c9",  sem: 2,  code: "CFB1043",      name: "Principles of Chemical Engineering", cr: 3, g: "CD", prereqs: [] },
+      { id: "c10", sem: 2,  code: "CFB1053",      name: "Chemical Engineering Fluid Mechanics", cr: 3, g: "CD", prereqs: ["c4"] },
+
+      // Semester 3 (13 Cr)
+      { id: "c11", sem: 3,  code: "LFB1042",      name: "Academic Writing", cr: 2, g: "UR", prereqs: [] },
+      { id: "c12", sem: 3,  code: "HFB1022",      name: "Scientific Inquiry", cr: 2, g: "UR", prereqs: [] },
+      { id: "c13", sem: 3,  code: "KXXXXX1",      name: "Co Curriculum I", cr: 1, g: "UR", prereqs: [] },
+      { id: "c14", sem: 3,  code: "FFM1063",      name: "Statistics and Application", cr: 3, g: "CC", prereqs: [] },
+      { id: "c15", sem: 3,  code: "CFB1063",      name: "Process Heat Transfer", cr: 3, g: "CD", prereqs: ["c10"] },
+      { id: "c16", sem: 3,  code: "CFB1072",      name: "Chemical Engineering Thermodynamics I", cr: 2, g: "CD", prereqs: ["c5"] },
+
+      // Semester 4 (14 Cr)
+      { id: "c17", sem: 4,  code: "HFB2033",      name: "Professional Communication Skills", cr: 3, g: "UR", prereqs: [] },
+      { id: "c18", sem: 4,  code: "CFB4013",      name: "Separation Process I", cr: 3, g: "CD", prereqs: ["c9"] },
+      { id: "c19", sem: 4,  code: "CFB2023",      name: "Chemical Engineering Thermodynamics II", cr: 3, g: "CD", prereqs: ["c16"] },
+      { id: "c20", sem: 4,  code: "CFB2032",      name: "Chemical Engineering Lab I", cr: 2, g: "CD", prereqs: ["c10"] },
+      { id: "c21", sem: 4,  code: "CFB2043",      name: "Organic Chemistry", cr: 3, g: "CD", prereqs: [] },
+
+      // Semester 5 (14 Cr)
+      { id: "c22", sem: 5,  code: "MPU2",         name: "One (1) MPU2 Course", cr: 2, g: "NR", prereqs: [] },
+      { id: "c23", sem: 5,  code: "GFB2102",      name: "Entrepreneurship", cr: 2, g: "UR", prereqs: [] },
+      { id: "c24", sem: 5,  code: "FFM2063",      name: "Data Analytics", cr: 3, g: "CC", prereqs: ["c14"] },
+      { id: "c25", sem: 5,  code: "MFB2061",      name: "Engineering Team Project I", cr: 1, g: "CC", prereqs: [] },
+      { id: "c26", sem: 5,  code: "CFB2053",      name: "Reaction Engineering I", cr: 3, g: "CD", prereqs: ["c8", "c9"] },
+      { id: "c27", sem: 5,  code: "CFB2063",      name: "Separation Process II", cr: 3, g: "CD", prereqs: ["c18"] },
+
+      // Semester 6 (13 Cr)
+      { id: "c28", sem: 6,  code: "MPU4/HFB1012", name: "Community Engagement Project", cr: 2, g: "UR", prereqs: [] },
+      { id: "c29", sem: 6,  code: "KXXXXX1",      name: "Co Curriculum II", cr: 1, g: "UR", prereqs: ["c13"] },
+      { id: "c30", sem: 6,  code: "MFB2102",      name: "Engineering Team Project II", cr: 2, g: "CC", prereqs: ["c25"] },
+      { id: "c31", sem: 6,  code: "CFB2073",      name: "Process Safety & Loss Prevention", cr: 3, g: "CD", prereqs: ["c7"] },
+      { id: "c32", sem: 6,  code: "CFB2083",      name: "Process Modelling & Simulation", cr: 3, g: "CD", prereqs: ["c8", "c9"] },
+      { id: "c33", sem: 6,  code: "CFB2092",      name: "Chemical Engineering Lab II", cr: 2, g: "CD", prereqs: ["c20"] },
+
+      // Semester 7 (13 Cr)
+      { id: "c34", sem: 7,  code: "MPU3182/3183", name: "Integrity and Anti-corruption", cr: 2, g: "NR", prereqs: [] },
+      { id: "c35", sem: 7,  code: "CFB3013",      name: "Environmental Chemical Engineering", cr: 3, g: "CD", prereqs: [] },
+      { id: "c36", sem: 7,  code: "CFB3023",      name: "Process Plant Design", cr: 3, g: "CD", prereqs: ["c15", "c26", "c27"] },
+      { id: "c37", sem: 7,  code: "CFB3032",      name: "Analytical Instrumentation", cr: 2, g: "CD", prereqs: [] },
+      { id: "c38", sem: 7,  code: "CFB3043",      name: "Process Instrumentation & Control", cr: 3, g: "CD", prereqs: ["c8"] },
+
+      // Semester 8 (7 Cr)
+      { id: "c39", sem: 8,  code: "IFB3037",      name: "Student Industrial Training (SIT)", cr: 7, g: "CI", prereqs: [] },
+
+      // Semester 9 (7 Cr)
+      { id: "c40", sem: 9,  code: "IFB3047",      name: "Student Industrial Project (SIP)", cr: 7, g: "CI", prereqs: ["c39"] },
+
+      // Semester 10 (12 Cr)
+      { id: "c41", sem: 10, code: "VFB3102",      name: "Project Management", cr: 2, g: "CC", prereqs: [] },
+      { id: "c42", sem: 10, code: "CFB4013",      name: "Reaction Engineering II", cr: 3, g: "CD", prereqs: ["c26"] },
+      { id: "c43", sem: 10, code: "CFB4022",      name: "Material Science for Chemical Engineering", cr: 2, g: "CD", prereqs: [] },
+      { id: "c44", sem: 10, code: "CFB4033",      name: "Plant Design Project I", cr: 3, g: "CD", prereqs: ["c36"] },
+      { id: "c45", sem: 10, code: "CFB4042",      name: "Chemical Engineering Lab III", cr: 2, g: "CD", prereqs: ["c33"] },
+
+      // Semester 11 (13 Cr)
+      { id: "c46", sem: 11, code: "PFB4102",      name: "Engineering Economics", cr: 2, g: "CC", prereqs: [] },
+      { id: "c47", sem: 11, code: "CFB4053",      name: "Transport Phenomena", cr: 3, g: "CD", prereqs: ["c10", "c15"] },
+      { id: "c48", sem: 11, code: "CFB4062",      name: "Final Year Project I", cr: 2, g: "CD", prereqs: [] },
+      { id: "c49", sem: 11, code: "CFB4073",      name: "Plant Design Project II", cr: 3, g: "CD", prereqs: ["c44"] },
+      { id: "c50", sem: 11, code: "CFB4xx3",      name: "Core Specialisation I", cr: 3, g: "CSp", prereqs: [] },
+
+      // Semester 12 (13 Cr)
+      { id: "c51", sem: 12, code: "EFB4073",      name: "Engineers in Society", cr: 3, g: "CC", prereqs: [] },
+      { id: "c52", sem: 12, code: "CFB4084",      name: "Final Year Project II", cr: 4, g: "CD", prereqs: ["c48"] },
+      { id: "c53", sem: 12, code: "CFB4xx3",      name: "Core Specialisation II", cr: 3, g: "CSp", prereqs: [] },
+      { id: "c54", sem: 12, code: "CFB4xx3",      name: "Core Specialisation III", cr: 3, g: "CSp", prereqs: [] }
+    ];
+
+    let courses = loadState();
+    let historyStack = [];
+    let draggedId = null;
+    let selectedId = null;
+    let activeFilter = "ALL";
+
+    function clone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length === DEFAULT_COURSES.length) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return clone(DEFAULT_COURSES);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(courses));
+      } catch (e) {}
+    }
+
+    function pushHistory() {
+      historyStack.push(clone(courses));
+      if (historyStack.length > 30) historyStack.shift();
+      document.getElementById("undoBtn").disabled = historyStack.length === 0;
+    }
+
+    function moveCourse(courseId, targetSem) {
+      const course = courses.find(c => c.id === courseId);
+      if (!course || course.sem === targetSem) return;
+      pushHistory();
+      course.sem = targetSem;
+      selectedId = null;
+      saveState();
+      render();
+    }
+
+    function getPrereqIssues(course) {
+      const issues = [];
+      for (const pid of course.prereqs) {
+        const p = courses.find(c => c.id === pid);
+        if (p && p.sem >= course.sem) {
+          issues.push(`${p.code} (${p.name}) is in Sem ${p.sem}`);
+        }
+      }
+      return issues;
+    }
+
+    function render() {
+      const board = document.getElementById("board");
+      board.innerHTML = "";
+
+      let totalCredits = 0;
+      let totalIssues = 0;
+
+      for (let sem = 1; sem <= 12; sem++) {
+        const semCourses = courses.filter(c => c.sem === sem);
+        const semCredits = semCourses.reduce((sum, c) => sum + c.cr, 0);
+        totalCredits += semCredits;
+
+        const card = document.createElement("section");
+        card.className = "semester-card";
+        card.dataset.sem = sem;
+
+        card.addEventListener("dragover", e => {
+          e.preventDefault();
+          card.classList.add("drag-over");
+        });
+        card.addEventListener("dragleave", () => {
+          card.classList.remove("drag-over");
+        });
+        card.addEventListener("drop", e => {
+          e.preventDefault();
+          card.classList.remove("drag-over");
+          if (draggedId) {
+            moveCourse(draggedId, sem);
+            draggedId = null;
+          }
+        });
+
+        const header = document.createElement("div");
+        header.className = "semester-header";
+        header.title = "Tap here to move selected course to Semester " + sem;
+        header.addEventListener("click", () => {
+          if (selectedId) moveCourse(selectedId, sem);
+        });
+
+        let badgeClass = "credit-badge";
+        if (semCredits >= 16) badgeClass += " heavy";
+        else if (semCredits <= 7 && semCredits > 0) badgeClass += " light";
+
+        header.innerHTML = `
+          <span class="semester-title">Semester ${sem}</span>
+          <span class="${badgeClass}">${semCredits} Cr</span>
+        `;
+
+        const list = document.createElement("div");
+        list.className = "course-list";
+
+        if (semCourses.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-hint";
+          empty.textContent = "Drop a course here";
+          list.appendChild(empty);
+        } else {
+          semCourses.forEach(c => {
+            const issues = getPrereqIssues(c);
+            if (issues.length > 0) totalIssues++;
+
+            const item = document.createElement("div");
+            item.className = "course-card";
+            item.dataset.cat = c.g;
+            item.draggable = true;
+
+            if (issues.length > 0) item.classList.add("has-warning");
+            if (selectedId === c.id) item.classList.add("selected");
+            if (activeFilter !== "ALL" && c.g !== activeFilter) item.classList.add("dimmed");
+
+            item.addEventListener("dragstart", () => {
+              draggedId = c.id;
+              item.classList.add("dragging");
+            });
+            item.addEventListener("dragend", () => {
+              draggedId = null;
+              item.classList.remove("dragging");
+            });
+            item.addEventListener("click", e => {
+              e.stopPropagation();
+              if (selectedId === c.id) {
+                selectedId = null;
+              } else {
+                selectedId = c.id;
+              }
+              render();
+            });
+
+            item.innerHTML = `
+              <div class="course-top">
+                <span class="course-code">${c.code}</span>
+                <span class="course-meta">
+                  <span class="tag tag-${c.g}">${c.g}</span>
+                  <span class="cr-pill">${c.cr} Cr</span>
+                </span>
+              </div>
+              <div class="course-name">${c.name}</div>
+              ${issues.length > 0 ? `<div class="warning-text">⚠ Prereq: ${issues.join("; ")}</div>` : ""}
+            `;
+
+            list.appendChild(item);
+          });
+        }
+
+        const footer = document.createElement("div");
+        footer.className = "semester-footer";
+        footer.innerHTML = `
+          <span>${semCourses.length} course${semCourses.length === 1 ? "" : "s"}</span>
+          <span>${semCredits >= 16 ? "Heavy load" : semCredits === 0 ? "Empty" : "Balanced"}</span>
+        `;
+
+        card.appendChild(header);
+        card.appendChild(list);
+        card.appendChild(footer);
+        board.appendChild(card);
+      }
+
+      document.getElementById("totalCreditsPill").textContent = `Total: ${totalCredits} Cr`;
+      const prereqPill = document.getElementById("prereqPill");
+      if (totalIssues === 0) {
+        prereqPill.className = "stat-pill ok";
+        prereqPill.textContent = "✓ All prerequisites OK";
+      } else {
+        prereqPill.className = "stat-pill warn";
+        prereqPill.textContent = `⚠ ${totalIssues} prerequisite warning${totalIssues === 1 ? "" : "s"}`;
+      }
+
+      const moveBanner = document.getElementById("moveBanner");
+      if (selectedId) {
+        const sc = courses.find(c => c.id === selectedId);
+        document.getElementById("moveBannerText").textContent =
+          `Moving "${sc.code} - ${sc.name}" (Sem ${sc.sem}). Now click any Semester header to place it.`;
+        moveBanner.classList.add("show");
+      } else {
+        moveBanner.classList.remove("show");
+      }
+    }
+
+    // Toolbar actions
+    document.getElementById("undoBtn").addEventListener("click", () => {
+      if (historyStack.length === 0) return;
+      courses = historyStack.pop();
+      document.getElementById("undoBtn").disabled = historyStack.length === 0;
+      selectedId = null;
+      saveState();
+      render();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("Reset all semesters back to the default UTP curriculum?")) return;
+      pushHistory();
+      courses = clone(DEFAULT_COURSES);
+      selectedId = null;
+      saveState();
+      render();
+    });
+
+    document.getElementById("cancelMoveBtn").addEventListener("click", () => {
+      selectedId = null;
+      render();
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      let csv = "Semester,Code,Course Name,Credits,Category\n";
+      for (let sem = 1; sem <= 12; sem++) {
+        courses.filter(c => c.sem === sem).forEach(c => {
+          csv += `${sem},"${c.code}","${c.name.replace(/"/g, '""')}",${c.cr},${c.g}\n`;
+        });
+      }
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "utp-cheme-course-plan.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("copyTextBtn").addEventListener("click", () => {
+      let text = "UTP Chemical Engineering Course Plan\n\n";
+      for (let sem = 1; sem <= 12; sem++) {
+        const list = courses.filter(c => c.sem === sem);
+        const cr = list.reduce((s, c) => s + c.cr, 0);
+        text += `Semester ${sem} (${cr} Cr):\n`;
+        list.forEach(c => {
+          text += `  - ${c.code}: ${c.name} (${c.cr} Cr, ${c.g})\n`;
+        });
+        text += "\n";
+      }
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("copyTextBtn");
+        const old = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => btn.textContent = old, 1500);
+      });
+    });
+
+    document.getElementById("filterBar").addEventListener("click", e => {
+      const btn = e.target.closest(".filter-chip");
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      document.querySelectorAll(".filter-chip").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
